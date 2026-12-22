@@ -1,0 +1,12 @@
+.git
+.react-router
+build
+node_modules
+README.md
+.env
+.env.*
+!.env.example
+scripts
+.DS_Store
+*.md
+.agents

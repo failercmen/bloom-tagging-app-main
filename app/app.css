@@ -1,0 +1,437 @@
+@import "tailwindcss";
+@plugin "daisyui" {
+  themes: false;
+}
+
+/*
+  Hex colors (not oklch): Chrome 109 on Windows 7 is the last supported Chrome
+  there and does not understand oklch() or color-mix(). Theme tokens must be
+  legacy-compatible so solid utilities like bg-base-100 resolve.
+*/
+@plugin "daisyui/theme" {
+  name: "bloom";
+  default: true;
+  prefersdark: false;
+  color-scheme: light;
+
+  --color-base-100: #ffffff;
+  --color-base-200: #eef7fa;
+  --color-base-300: #dae7ec;
+  --color-base-content: #19232a;
+
+  --color-primary: #007a8f;
+  --color-primary-content: #f1fafc;
+
+  --color-secondary: #599576;
+  --color-secondary-content: #f3fbf6;
+
+  --color-accent: #ce9042;
+  --color-accent-content: #24180a;
+
+  --color-neutral: #252f37;
+  --color-neutral-content: #f8f8f8;
+
+  --color-info: #259cca;
+  --color-success: #399d57;
+  --color-warning: #e6ac3d;
+  --color-error: #d74745;
+
+  --radius-selector: 0.75rem;
+  --radius-field: 0.75rem;
+  --radius-box: 1rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 1;
+  --noise: 0;
+}
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+html,
+body {
+  min-height: 100%;
+  font-family: var(--font-sans);
+}
+
+body {
+  color: var(--color-base-content);
+  background:
+    radial-gradient(1100px 520px at 0% -10%, rgba(185, 232, 240, 0.7), transparent 55%),
+    radial-gradient(900px 420px at 100% 0%, rgba(210, 241, 223, 0.55), transparent 50%),
+    radial-gradient(700px 380px at 50% 100%, rgba(252, 236, 217, 0.4), transparent 55%),
+    #eef7fa;
+  background-attachment: fixed;
+}
+
+.page {
+  @apply mx-auto w-full max-w-none px-3 py-4 sm:px-6 sm:py-6 lg:px-8;
+}
+
+.page-header {
+  @apply mb-6 space-y-1;
+}
+
+.page-header h1 {
+  @apply text-3xl font-extrabold tracking-tight sm:text-4xl;
+}
+
+.page-header p {
+  @apply max-w-2xl text-base text-base-content/65;
+}
+
+.app-navbar {
+  @apply sticky top-0 z-30 border-b border-base-300 bg-base-100;
+}
+
+.navbar-shell {
+  @apply mx-auto flex w-full max-w-none items-center gap-2 px-3 py-2 sm:gap-3 sm:px-6 sm:py-2.5 lg:px-8;
+}
+
+.navbar-brand {
+  @apply flex min-w-0 items-center gap-2.5 rounded-xl pr-1 transition hover:opacity-90;
+}
+
+.navbar-mark {
+  @apply flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-primary text-sm font-bold text-primary-content shadow-sm sm:h-9 sm:w-9;
+}
+
+.navbar-primary {
+  @apply mx-2 hidden min-w-0 flex-1 items-center gap-1 lg:flex;
+}
+
+.navbar-actions {
+  @apply ml-auto flex shrink-0 items-center gap-2;
+}
+
+.navbar-avatar {
+  @apply flex h-7 w-7 items-center justify-center rounded-full bg-base-200 text-xs font-bold text-base-content/70;
+}
+
+.navbar-mobile {
+  @apply border-t border-base-300 px-3 py-3 sm:px-5;
+}
+
+.nav-link {
+  @apply rounded-lg px-3 py-1.5 text-sm font-medium text-base-content/65 transition;
+  @apply hover:bg-base-200 hover:text-base-content;
+}
+
+.nav-link-stacked {
+  @apply w-full justify-start;
+}
+
+.nav-link-active {
+  @apply bg-primary/10 font-semibold text-primary hover:bg-primary/15 hover:text-primary;
+}
+
+.nav-menu-trigger {
+  @apply inline-flex items-center gap-1.5 rounded-lg border border-transparent px-2 py-1.5 text-sm font-medium text-base-content/70 transition;
+  @apply hover:border-base-300 hover:bg-base-200 hover:text-base-content;
+}
+
+.nav-menu-trigger-open {
+  @apply border-base-300 bg-base-200 text-base-content;
+}
+
+.nav-caret {
+  @apply text-[10px] opacity-60;
+}
+
+.nav-menu {
+  @apply absolute top-[calc(100%+0.35rem)] z-40 min-w-44 overflow-hidden rounded-xl border border-base-300 bg-base-100 py-1 shadow-lg;
+}
+
+.nav-menu-item {
+  @apply block w-full px-3 py-2 text-left text-sm font-medium text-base-content/75 transition hover:bg-base-200 hover:text-base-content;
+}
+
+.nav-menu-item-active {
+  @apply bg-primary/10 font-semibold text-primary;
+}
+
+.nav-menu-item-danger {
+  @apply text-error hover:bg-error/10 hover:text-error;
+}
+
+/*
+  daisyUI disabled buttons: without color-mix (Chrome < 111) the fallback is
+  background-color: var(--color-base-content) → solid black bars on Win7.
+*/
+.btn:is(:disabled, [disabled], [aria-disabled="true"], .btn-disabled):not(
+    .btn-link,
+    .btn-ghost
+  ) {
+  background-color: #dae7ec !important;
+  border-color: #dae7ec !important;
+  color: rgba(25, 35, 42, 0.4) !important;
+  opacity: 1;
+  box-shadow: none !important;
+  background-image: none !important;
+}
+
+.btn-outline:is(:disabled, [disabled], [aria-disabled="true"], .btn-disabled) {
+  background-color: #ffffff !important;
+  border-color: #dae7ec !important;
+  color: rgba(25, 35, 42, 0.35) !important;
+}
+
+.btn-primary:is(:disabled, [disabled], [aria-disabled="true"], .btn-disabled):not(
+    .btn-link,
+    .btn-ghost
+  ) {
+  background-color: #7eb6c2 !important;
+  border-color: #7eb6c2 !important;
+  color: #f1fafc !important;
+}
+
+/* Solid fills: avoid Tailwind opacity modifiers (color-mix) on critical surfaces */
+.panel {
+  @apply rounded-2xl border border-base-300 bg-base-100 shadow-sm;
+}
+
+.panel-body {
+  @apply p-5 sm:p-6;
+}
+
+.tour-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(25, 35, 42, 0.45);
+}
+
+.tour-dialog {
+  width: 100%;
+  max-width: 32rem;
+  border-radius: 1rem;
+  border: 1px solid #dae7ec;
+  background: #ffffff;
+  box-shadow: 0 20px 40px rgba(25, 35, 42, 0.18);
+}
+
+.tour-note {
+  border-radius: 0.75rem;
+  border: 1px solid rgba(0, 122, 143, 0.25);
+  background: rgba(0, 122, 143, 0.06);
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: rgba(25, 35, 42, 0.75);
+}
+
+.tagging-layout {
+  @apply relative flex w-full min-w-0 flex-col gap-2 overflow-x-clip;
+}
+
+.tagging-layout .panel {
+  @apply relative z-0 min-w-0 overflow-hidden rounded-xl bg-base-100;
+}
+
+.tagging-layout .panel-body {
+  @apply p-2.5 sm:p-3.5;
+}
+
+.tagging-actions {
+  @apply relative z-10 border border-base-300 bg-base-100 shadow-sm;
+}
+
+.tagging-row {
+  @apply relative z-0 grid min-w-0 gap-2 lg:grid-cols-2 lg:items-start;
+}
+
+.tagging-layout .bloom-grid {
+  @apply items-stretch;
+}
+
+.tagging-layout .bloom-option {
+  @apply relative z-0 min-h-0 overflow-hidden px-2 py-1.5;
+}
+
+.tagging-layout .bloom-option .bloom-desc {
+  @apply line-clamp-2;
+}
+
+.tagging-layout .metric-tile .label {
+  @apply truncate;
+}
+
+.tagging-layout .metric-tile .value {
+  @apply text-sm sm:text-base;
+}
+
+.tagging-layout textarea {
+  @apply min-h-16 sm:min-h-20;
+}
+
+.bloom-pyramid {
+  @apply relative mx-auto flex w-full max-w-md items-center justify-center px-4 py-6;
+  background:
+    radial-gradient(120% 80% at 50% 20%, rgba(232, 250, 245, 0.9), transparent 70%),
+    linear-gradient(180deg, #eaf8fb, #ddf0f0);
+}
+
+.bloom-pyramid-svg {
+  @apply h-auto w-full drop-shadow-sm;
+  max-height: 28rem;
+}
+
+.bloom-pyramid-num {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+.bloom-pyramid-label {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+.bloom-grid {
+  @apply grid grid-cols-1 gap-1.5 sm:grid-cols-2;
+}
+
+.bloom-option {
+  @apply flex h-full cursor-pointer flex-col gap-0.5 rounded-lg border border-base-300 bg-base-100 px-2.5 py-2 transition hover:border-primary hover:bg-base-200;
+}
+
+.bloom-option:has(input:checked),
+.bloom-option.is-selected {
+  border-color: #007a8f;
+  background: rgba(0, 122, 143, 0.1);
+  box-shadow: 0 1px 2px rgba(25, 35, 42, 0.06);
+}
+
+.bloom-num {
+  @apply flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-base-200 text-[11px] font-extrabold tabular-nums;
+  color: rgba(25, 35, 42, 0.7);
+}
+
+.bloom-option:has(input:checked) .bloom-num,
+.bloom-option.is-selected .bloom-num {
+  background: #007a8f;
+  color: #f1fafc;
+}
+
+.option-chip-correct {
+  border-color: rgba(57, 157, 87, 0.45);
+  background: rgba(57, 157, 87, 0.12);
+  font-weight: 500;
+}
+
+.login-shell {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+  background:
+    radial-gradient(900px 420px at 15% 10%, rgba(170, 227, 237, 0.8), transparent 55%),
+    radial-gradient(800px 380px at 90% 20%, rgba(194, 233, 211, 0.55), transparent 50%),
+    #ebf3f6;
+}
+
+.stat-tile {
+  @apply rounded-2xl border border-base-300 bg-base-100 p-5 shadow-sm;
+}
+
+.stat-tile .label {
+  @apply text-sm font-medium text-base-content/55;
+}
+
+.stat-tile .value {
+  @apply mt-1 text-3xl font-extrabold tracking-tight;
+}
+
+.data-table {
+  @apply table;
+}
+
+.sort-th {
+  @apply inline-flex items-center gap-1 rounded-md px-1 py-0.5 text-left font-[inherit] uppercase tracking-wide transition;
+  @apply hover:bg-base-300 hover:text-base-content;
+}
+
+.sort-th-active {
+  @apply text-primary;
+}
+
+.sort-th-icon {
+  @apply text-[10px] opacity-50;
+}
+
+.sort-th-active .sort-th-icon {
+  @apply opacity-100;
+}
+
+.data-table thead tr {
+  @apply border-b border-base-300 bg-base-200 text-xs uppercase tracking-wide text-base-content/55;
+}
+
+.data-table tbody tr {
+  @apply border-b border-base-200 last:border-0;
+}
+
+.status-badge {
+  @apply badge badge-sm h-6 whitespace-nowrap px-2.5 font-medium;
+}
+
+.metric-grid {
+  @apply grid grid-cols-3 gap-2;
+}
+
+.metric-tile {
+  @apply rounded-lg border border-base-300 bg-base-200 px-2 py-1.5 text-center;
+}
+
+.metric-tile .label {
+  @apply text-[10px] font-medium uppercase tracking-wide text-base-content/50;
+}
+
+.metric-tile .value {
+  @apply mt-0.5 text-base font-extrabold tracking-tight;
+}
+
+.segmented {
+  @apply join rounded-xl border border-base-300 bg-base-200 p-1;
+}
+
+.segmented .btn {
+  @apply join-item btn-sm border-0;
+}
+
+.lang-switch {
+  @apply join overflow-hidden rounded-full border border-base-300 bg-base-100;
+}
+
+.lang-switch .btn {
+  @apply min-h-8;
+}
+
+.sticky-panel {
+  @apply lg:sticky lg:top-20;
+}
+
+.option-chip {
+  @apply rounded-lg border px-2.5 py-1.5 text-sm leading-snug transition;
+}
+
+.tagging-layout .option-chip {
+  @apply px-2 py-1 text-[12px] sm:text-[13px];
+}
+
+.action-bar {
+  @apply flex flex-wrap items-center gap-2 border-t border-base-300 pt-4;
+}
+
+.section-block {
+  @apply space-y-3 border-t border-base-300 pt-4;
+}
